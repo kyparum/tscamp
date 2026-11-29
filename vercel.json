@@ -1,14 +1,16 @@
 {
   "version": 2,
-  "outputDirectory": "public",
   "builds": [
-    { "src": "api/index.php", "use": "vercel-php@0.7.3" }
+    { "src": "api/index.php", "use": "vercel-php@0.7.3" },
+    { "src": "public/**", "use": "@vercel/static" }
   ],
   "routes": [
     { "src": "/build/(.*)", "dest": "/public/build/$1" },
     { "src": "/images/(.*)", "dest": "/public/images/$1" },
     { "src": "/logosmitra/(.*)", "dest": "/public/logosmitra/$1" },
+    { "src": "/uploads/(.*)", "dest": "/public/uploads/$1" },
     { "src": "/favicon.ico", "dest": "/public/favicon.ico" },
+    { "src": "/favicon.png", "dest": "/public/favicon.png" },
     { "src": "/robots.txt", "dest": "/public/robots.txt" },
     { "src": "/(.*)", "dest": "/api/index.php" }
   ]

@@ -1,23 +1,5 @@
 <?php
 
-// SEMENTARA — hapus setelah masalah selesai
-if (($_SERVER['REQUEST_URI'] ?? '') === '/__envcheck') {
-    header('Content-Type: application/json');
-    $key = getenv('APP_KEY') ?: '';
-    $raw = str_starts_with($key, 'base64:') ? base64_decode(substr($key, 7), true) : $key;
-    $out = [
-        'APP_KEY_set' => $key !== '',
-        'APP_KEY_valid' => $raw !== false && strlen($raw) === 32,
-        'pdo_pgsql' => extension_loaded('pdo_pgsql'),
-        'DB_CONNECTION_value' => getenv('DB_CONNECTION') ?: null,
-    ];
-    foreach (['APP_URL', 'DB_URL', 'DB_HOST', 'DB_DATABASE', 'DB_USERNAME', 'DB_PASSWORD', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_REDIRECT_URI'] as $k) {
-        $out[$k] = (getenv($k) !== false && getenv($k) !== '');
-    }
-    echo json_encode($out, JSON_PRETTY_PRINT);
-    exit;
-}
-
 // Vercel: filesystem read-only kecuali /tmp
 $forced = [
     'APP_CONFIG_CACHE' => '/tmp/config.php',
