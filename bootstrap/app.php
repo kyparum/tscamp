@@ -17,6 +17,9 @@ $app = Application::configure(basePath: dirname(__DIR__))
             'mentor' => \App\Http\Middleware\EnsureUserIsMentor::class,
             'active' => \App\Http\Middleware\EnsureUserIsActive::class,
         ]);
+        
+        // Fix HTTPS di Vercel proxy
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
@@ -31,13 +34,6 @@ $app = Application::configure(basePath: dirname(__DIR__))
 */
 if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL_URL'])) {
     $app->useStoragePath('/tmp/storage');
-    
-    // Ensure essential directories exist in /tmp
-    foreach (['/tmp/storage/framework/views', '/tmp/storage/framework/sessions', '/tmp/storage/framework/cache', '/tmp/storage/logs'] as $dir) {
-        if (!is_dir($dir)) {
-            @mkdir($dir, 0777, true);
-        }
-    }
 }
 
 return $app;
